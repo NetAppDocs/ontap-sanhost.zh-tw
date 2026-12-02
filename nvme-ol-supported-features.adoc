@@ -28,11 +28,6 @@ summary: 了解ONTAP對 Oracle Linux 主機的支援和功能。
 | 9.16.1 或更高版本 
 
 
-| 從 Oracle Linux 9.6 開始，nvme 支援「佇列深度」I/O 策略，並且預設啟用該選項。  a| 
-9.6 或更高版本
-| 9.10.1 或更高版本 
-
-
 | Oracle Linux 主機和ONTAP控制器之間透過 NVMe/TCP 支援安全的帶內身份驗證。  a| 
 9.4 或更高版本
 | 9.12.1 或更高版本 
