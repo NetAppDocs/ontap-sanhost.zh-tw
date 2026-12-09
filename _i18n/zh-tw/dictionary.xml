@@ -2248,10 +2248,6 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="fe040552b4fc83efe2ba593498969954" category="list-text">請核對設定：</block>
   <block id="79c482cb23c057c0d600ecd3434dbb27" category="section-title">常見的“nvme-cli”錯誤及解決方法</block>
   <block id="0669c03dc492faf8d7b9fc2bd8512b73" category="sidebar">早期主機實用程式版本</block>
-  <block id="55b4f27e868d94d08cb7b820fb7dcaf4" category="summary">在 SUSE Linux Enterprise Server 16 上安裝 Linux Host Utilities，以管理 ONTAP LUN 的 FCP 和 iSCSI 協定作業。</block>
-  <block id="651119b7fad3ebe0625718e781b85dbd" category="doc">使用 ONTAP 儲存設備為 FCP 和 iSCSI 配置 SUSE Linux Enterprise Server 16</block>
-  <block id="536673265ab4b1de9fd943164c12494a" category="paragraph">Linux Host Utilities 軟體為連接到 ONTAP 儲存設備的 Linux 主機提供管理和診斷工具。在 SUSE Linux Enterprise Server 16 主機上安裝 Linux Host Utilities 後，您可以使用 Host Utilities 來協助管理 ONTAP LUN 的 FCP 和 iSCSI 協定作業。</block>
-  <block id="be0724c20eae9509bfecb55613ead45c" category="paragraph">您可以使用 SUSE Linux Enterprise Server 16 的多路徑功能來管理 ONTAP LUN。</block>
   <block id="40b573003d21aeb3dbe3d1c46c3c87af" category="cell">如果您的 RHEL 版本是...</block>
   <block id="8637f659452959aafbb4798db09998d6" category="cell">了解更多…</block>
   <block id="c74d97b01eae257e44aa9d5bade97baf" category="paragraph">16</block>
@@ -2260,19 +2256,11 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="c76bfdc925d748a8cdb6fd0cb4d6001b" category="cell"><block ref="c76bfdc925d748a8cdb6fd0cb4d6001b" category="inline-link-macro-rx"></block></block>
   <block id="a5b83340c16a9e5f542b8d83b7359698" category="inline-link-macro">了解 ASA r2 系統</block>
   <block id="6e0022971af6bb297ffb7cf390f69650" category="list-text"><block ref="6e0022971af6bb297ffb7cf390f69650" category="inline-link-macro-rx"></block></block>
-  <block id="72383e72a2e01f82cf39e6b5bef8fa00" category="summary">介紹如何為 SUSE Linux Enterprise Server 16 與 ONTAP 設定 NVMe/FC。</block>
-  <block id="8a9024c9d6e91361d035fbafed58442a" category="doc">使用 ONTAP 儲存設備為 SUSE Linux Enterprise Server 16 設定 NVMe-oF</block>
-  <block id="79e7328d04b11a966a2e4e458cefdac2" category="paragraph">SUSE Linux Enterprise Server 16 主機支援基於光纖通道的 NVMe (NVMe/FC) 和基於 TCP 的 NVMe (NVMe/TCP) 協議，並具備非對稱命名空間存取 (ANA) 功能。ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取 (ALUA) 等效的多路徑功能。</block>
-  <block id="08d9a17a8cc7b0cef8aae20105227cc6" category="paragraph">了解如何為 SUSE Linux Enterprise Server 16 設定 NVMe over Fabrics（NVMe-oF）主機。如需更多支援和功能資訊，請參閱 <block ref="b48d42b251389d47f80926d5c2a50eea" category="inline-link-macro-rx"></block>。</block>
   <block id="560f1dd3df1c8e397519688f9f3cdfc7" category="paragraph">使用 SUSE Linux Enterprise Server 16 的 NVMe-oF 有以下已知限制：</block>
-  <block id="1190e777006c27e896f1d066cdaa4930" category="list-text">在伺服器上安裝 SUSE Linux Enterprise Server 16。安裝完成後，請確認您執行的是指定的 SUSE Linux Enterprise Server 16 核心：</block>
   <block id="f1980f113e0881826ff693f4b17d5d0a" category="paragraph">SUSE Linux Enterprise Server 核心版本範例：</block>
-  <block id="1533ee126fd8f11e227dc3d689526f3c" category="paragraph">從 SUSE Linux Enterprise Server 16 開始，NVMe-oF 的預設 iopolicy 設定為<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。如果您想將 iopolicy 更改為<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>，請如下修改 udev rules 檔案：</block>
   <block id="f40fa917da76ec269347142ecd26f205" category="list-text">修改規則，使 <block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block> 變成 <block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>：</block>
   <block id="922b0cabd672f72127f63daffda5daa8" category="admonition">從 ONTAP 9.16.1 開始，NVMe/FC 和 NVMe/TCP 會在 ASA r2 系統上報告所有最佳化路徑。</block>
   <block id="166d9b02aa39fa880a105b2a6f0e64cc" category="example-title">顯示 ASA r2 範例輸出</block>
-  <block id="3f52de62927af66bbbcbf9a67e36d63c" category="paragraph">您可以為 SUSE Linux Enterprise Server 16 主機建立持久發現控制器（PDC）。PDC 用於自動偵測 NVMe 子系統的新增或刪除操作以及發現日誌頁面資料的變更。</block>
-  <block id="3c8457e76486b7070b5f16df832bfb55" category="paragraph">支援透過 NVMe/TCP 在 SUSE Linux Enterprise Server 16 主機和 ONTAP 控制器之間進行安全的頻內驗證。</block>
   <block id="60940bf76e8a6f461e5cdf574e9a3897" category="sidebar">SLES-16-FCP</block>
   <block id="ae3361bffdcc882805368ae077d6fcaf" category="cell"><block ref="e1667929105bf030b9f367fc21f8d216" prefix=" " category="inline-code"></block> 軟體套件中的原生 udev 規則為 NVMe 多路徑提供佇列深度負載平衡</block>
   <block id="a30e163e966b967193e35b02c3ab5b4b" category="cell"><block ref="e1667929105bf030b9f367fc21f8d216" prefix=" " category="inline-code"></block> 軟體套件中的原生 udev 規則為 NVMe 多路徑提供輪詢負載平衡</block>
@@ -2373,8 +2361,6 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="09dd888e7ce0f1463d7e4491d5442bc3" category="paragraph">以下範例輸出顯示了託管在雙節點 ONTAP 控制器上的命名空間，適用於具有 NVMe/TCP 的 AFF、FAS、ASA 或 ASA r2 系統。</block>
   <block id="6038c845b6f070b1ef3421bdad6c09a0" category="example-title">顯示 AFF、FAS 或 ASA 範例輸出</block>
   <block id="508e93b6f899f26c01374d86f06060a5" category="list-text">從核心金鑰環匯出 TLS PSK。這可確保金鑰在主機重新開機期間持續存在：</block>
-  <block id="1b569e78f049cfc0d5612ae09602f392" category="paragraph">以下範例輸出顯示了託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS、ASA 或 ASA r2 系統，並具有 NVMe/FC。</block>
-  <block id="6d984a3ecdb3a900adb251dd0b78d708" category="paragraph">以下範例輸出顯示了託管在雙節點 ONTAP 控制器上的命名空間，適用於具有 NVMe/TCP 的 AFF、FAS、ASA 或 ASA r2 系統。</block>
   <block id="8e9aa976f7a8a387e926c6bbb8588831" category="paragraph">Oracle Linux 10.x 主機和 ONTAP 控制器之間透過 NVMe/TCP 支援安全的頻內驗證。</block>
   <block id="e7f67da4e95cce9c0568e2b8ad82a925" category="paragraph">Rocky Linux 是一個與 RHEL 相容的發行版，它沒有單獨的 Linux Host Utilities 套件。請使用與 RHEL 版本對應的 Linux Host Utilities 套件。</block>
   <block id="f2797f4fff71e1241dbd27de578e26fe" category="inline-link-macro">CONTAPEXT-1126</block>
@@ -2544,4 +2530,27 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="7311a412af8f3d42f35ecdabb610c733" category="list-text">在 Oracle Linux 9.6 中，<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>是預設的 iopolicy，但<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>也可以作為可配置選項。</block>
   <block id="0106fcf349dfaee6dbc886508d4da55a" category="list-text">對於 Oracle Linux 9.5 及更早版本，<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block> 是唯一支援的 NVMe-oF iopolicy。</block>
   <block id="1ddbc1aaff9957fc7f5bca33f46f9df4" category="paragraph">如果您使用的是 Oracle Linux 9.6，且想要將 iopolicy 變更為<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>，請依下列方式修改 udev 規則檔案：</block>
+  <block id="286ba74c7bac16131462c8931f1b2219" category="summary">在 SUSE Linux Enterprise Server 16.x 上安裝 Linux Host Utilities，以管理 ONTAP LUN 的 FCP 和 iSCSI 協定作業。</block>
+  <block id="566cf56a1ab825221e977b11aa1eac48" category="doc">設定 SUSE Linux Enterprise Server 16.x 以搭配 ONTAP 儲存設備使用 FCP 和 iSCSI</block>
+  <block id="ea1f7efbccb9d233136335da2f359e40" category="paragraph">Linux Host Utilities 軟體為連接到 ONTAP 儲存設備的 Linux 主機提供管理和診斷工具。在 SUSE Linux Enterprise Server 16.x 主機上安裝 Linux Host Utilities 後，您可以使用 Host Utilities 來協助您管理 ONTAP LUN 的 FCP 和 iSCSI 協定作業。</block>
+  <block id="ec2a689d4e5d63765a7e3c0c093fa778" category="paragraph">您可以使用 SUSE Linux Enterprise Server 16.x 的多路徑功能來管理 ONTAP LUN。</block>
+  <block id="101706b3139bddf5e4caafeebd0fd835" category="cell">NVMe/FC 和 NVMe/TCP 報告所有帶有 SVM 雙主動式 san-multipathing 標誌的最佳化的路徑</block>
+  <block id="33bb0fb1eb1d7544e65ed467aa0cf274" category="cell">9.19.1 或更新版本</block>
+  <block id="13bbc1428cc646d128ab6cd773645818" category="cell">SUSE Linux Enterprise Server 主機和 ONTAP 控制器之間支援透過 NVMe/TCP 進行安全的頻內驗證</block>
+  <block id="be75e56c3fc821b11a6672a3454a58c7" category="inline-link-macro">ONTAP 支援 SAN 多路徑和自動 LIF 故障轉移</block>
+  <block id="98cde0f298ea633cfeb88af14a1c9aa9" category="list-text"><block ref="98cde0f298ea633cfeb88af14a1c9aa9" category="inline-link-macro-rx"></block></block>
+  <block id="5fedd6f27ba7ee71c53cfd1b250a6d02" category="summary">說明如何為搭配 ONTAP 的 SUSE Linux Enterprise Server 16.x 設定 NVMe/FC。</block>
+  <block id="bc607531755d0089e75224ffafb4470d" category="doc">設定 SUSE Linux Enterprise Server 16.x 以支援 NVMe-oF 和 ONTAP 儲存設備</block>
+  <block id="26d0e882705b4566bc4fbf0a4e357d1b" category="paragraph">SUSE Linux Enterprise Server 16.x 主機支援 NVMe over Fibre Channel（NVMe/FC）和 NVMe over TCP（NVMe/TCP）協定，並具備非對稱命名空間存取（ANA）功能。ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取（ALUA）等效的多路徑功能。</block>
+  <block id="9da6ec1eab391d7a594a15322ab42e0b" category="paragraph">了解如何為 SUSE Linux Enterprise Server 16.x 設定 NVMe over Fabrics (NVMe-oF) 主機。如需更多支援與功能資訊，請參閱 <block ref="b48d42b251389d47f80926d5c2a50eea" category="inline-link-macro-rx"></block>。</block>
+  <block id="fd5cb72c814b3e1e374768af03c8e637" category="list-text">在伺服器上安裝 SUSE Linux Enterprise Server 16.x。安裝完成後，請確認您執行的是指定的 SUSE Linux Enterprise Server 16.x 核心：</block>
+  <block id="3a4dbb422725ecf01c0a2411f70d178e" category="paragraph">從 SUSE Linux Enterprise Server 16.x 開始，NVMe-oF 的預設 iopolicy 設定為<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。如果您想將 iopolicy 變更為<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>，請依下列方式修改 udev rules 檔案：</block>
+  <block id="71f3b9c3c0d779e9448075c3eb9cd6c5" category="paragraph">以下範例輸出顯示託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS、ASA 或具有 NVMe/FC 的 ASA 系統。</block>
+  <block id="277c372d9ea4d03e74d8f792d98f3c20" category="example-title">顯示 AFF、FAS 和 ASA（僅限雙主動式-SCSI）範例輸出</block>
+  <block id="d08b7a034c693027f5d8c39027eb6a3d" category="example-title">顯示 ASA（雙主動式）範例輸出</block>
+  <block id="1ec30cde5227b4b2d06a59ae755c4876" category="paragraph">以下範例輸出顯示託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS、ASA 或具有 NVMe/TCP 的 ASA 系統。</block>
+  <block id="54672f9980fe6d812e12c46e3e7c8e40" category="paragraph">您可以為 SUSE Linux Enterprise Server 16.x 主機建立持續探索控制器（PDC）。需要 PDC 來自動偵測 NVMe 子系統的新增或移除作業，以及探索記錄頁面資料的變更。</block>
+  <block id="a315ccd727ffbde312726035e4853e66" category="paragraph">SUSE Linux Enterprise Server 16.x 主機和 ONTAP 控制器之間透過 NVMe/TCP 支援安全的頻內驗證。</block>
+  <block id="53b30fb2a53347506bcf15df58e19509" category="list-text">驗證<block ref="0abba4c229dffedc73be0d420eaa0f83" prefix=" " category="inline-code"></block>：</block>
+  <block id="c2a9eb2dd2516a26672215ea93acb379" category="list-text">驗證與指定 ONTAP 子系統的 TLS 連線：</block>
 </blocks>

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: nvme-sles16-spx.html 
-keywords: nvme, linux, suse, sles, SUSE Linux Enterprise Server, 16, SPx, server, enterprise 
-summary: 介紹如何為 SUSE Linux Enterprise Server 16 與 ONTAP 設定 NVMe/FC。 
+keywords: nvme, linux, suse, sles, SUSE Linux Enterprise Server, 16.x, SPx, server, enterprise 
+summary: 說明如何為搭配 ONTAP 的 SUSE Linux Enterprise Server 16.x 設定 NVMe/FC。 
 ---
-= 使用 ONTAP 儲存設備為 SUSE Linux Enterprise Server 16 設定 NVMe-oF
+= 設定 SUSE Linux Enterprise Server 16.x 以支援 NVMe-oF 和 ONTAP 儲存設備
 :toc: macro
 :hardbreaks:
 :toclevels: 1
@@ -19,9 +19,9 @@ summary: 介紹如何為 SUSE Linux Enterprise Server 16 與 ONTAP 設定 NVMe/F
 
 
 [role="lead"]
-SUSE Linux Enterprise Server 16 主機支援基於光纖通道的 NVMe (NVMe/FC) 和基於 TCP 的 NVMe (NVMe/TCP) 協議，並具備非對稱命名空間存取 (ANA) 功能。ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取 (ALUA) 等效的多路徑功能。
+SUSE Linux Enterprise Server 16.x 主機支援 NVMe over Fibre Channel（NVMe/FC）和 NVMe over TCP（NVMe/TCP）協定，並具備非對稱命名空間存取（ANA）功能。ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取（ALUA）等效的多路徑功能。
 
-了解如何為 SUSE Linux Enterprise Server 16 設定 NVMe over Fabrics（NVMe-oF）主機。如需更多支援和功能資訊，請參閱 link:nvme-sles-supported-features.html["ONTAP支援和功能"]。
+了解如何為 SUSE Linux Enterprise Server 16.x 設定 NVMe over Fabrics (NVMe-oF) 主機。如需更多支援與功能資訊，請參閱 link:nvme-sles-supported-features.html["ONTAP支援和功能"]。
 
 使用 SUSE Linux Enterprise Server 16 的 NVMe-oF 有以下已知限制：
 
@@ -53,7 +53,7 @@ SUSE Linux Enterprise Server 16 主機支援基於光纖通道的 NVMe (NVMe/FC)
 若要為 NVMe-oF 設定主機，您需要安裝主機和 NVMe 軟體包，啟用多路徑，並驗證主機 NQN 設定。
 
 .步驟
-. 在伺服器上安裝 SUSE Linux Enterprise Server 16。安裝完成後，請確認您執行的是指定的 SUSE Linux Enterprise Server 16 核心：
+. 在伺服器上安裝 SUSE Linux Enterprise Server 16.x。安裝完成後，請確認您執行的是指定的 SUSE Linux Enterprise Server 16.x 核心：
 +
 [source, cli]
 ----
@@ -65,7 +65,7 @@ SUSE Linux Enterprise Server 核心版本範例：
 +
 [listing]
 ----
-6.12.0-160000.6-default
+6.12.0-160100.9-default
 ----
 . 安裝「NVMe-CLI（NVMe - CLI）套件：
 +
@@ -79,7 +79,7 @@ rpm -qa|grep nvme-cli
 +
 [listing]
 ----
-nvme-cli-2.11+29.g35e62868-160000.1.1.x86_64
+nvme-cli-2.16+2.g881f14769-160100.2.1.x86_64
 ----
 . 安裝 `libnvme` 套件：
 +
@@ -93,7 +93,7 @@ rpm -qa|grep libnvme
 +
 [listing]
 ----
-libnvme1-1.11+17.g6d55624d-160000.1.1.x86_64
+libnvme1-1.16.1+11.g4a99198c-160100.2.1.x86_64
 ----
 . 在主機上，檢查 hostnqn 字串 `/etc/nvme/hostnqn` ：
 +
@@ -169,8 +169,8 @@ cat /sys/class/scsi_host/host*/modelname
 +
 [listing]
 ----
-SN37A92079
-SN37A92079
+SN1700E2P
+SN1700E2P
 ----
 .. 顯示模型描述：
 +
@@ -184,8 +184,8 @@ cat /sys/class/scsi_host/host*/modeldesc
 +
 [listing]
 ----
-Emulex SN37A92079 32Gb 2-Port Fibre Channel Adapter
-Emulex SN37A92079 32Gb 2-Port Fibre Channel Adapter
+HPE SN1700E 64Gb 2p FC HBA
+HPE SN1700E 64Gb 2p FC HBA
 ----
 
 
@@ -203,8 +203,8 @@ cat /sys/class/scsi_host/host*/fwrev
 +
 [listing]
 ----
-14.4.393.53, sli-4:6:d
-14.4.393.53, sli-4:6:d
+14.4.731.21, sli-4:6:d
+14.4.731.21, sli-4:6:d
 ----
 .. 顯示收件匣驅動程式版本：
 +
@@ -218,7 +218,7 @@ cat /sys/module/lpfc/version
 +
 [listing]
 ----
-0:14.4.0.11
+0:15.0.0.0
 ----
 
 
@@ -243,8 +243,8 @@ cat /sys/class/fc_host/host*/port_name
 +
 [listing]
 ----
-0x100000109bdacc75
-0x100000109bdacc76
+0x10005cba2cfca7ea
+0x10005cba2cfca7eb
 ----
 . 驗證啟動器連接埠是否在線上：
 +
@@ -273,42 +273,21 @@ cat /sys/class/scsi_host/host*/nvme_info
 =====
 [listing, subs="+quotes"]
 ----
-NVME Initiator Enabled
-XRI Dist lpfc0 Total 6144 IO 5894 ELS 250
-NVME LPORT lpfc0 WWPN x100000109bdacc75 WWNN x200000109bdacc75 DID x060100 *ONLINE*
-NVME RPORT       WWPN x2001d039ea951c45 WWNN x2000d039ea951c45 DID x080801 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2003d039ea951c45 WWNN x2000d039ea951c45 DID x080d01 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2024d039eab31e9c WWNN x2023d039eab31e9c DID x020a09 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2026d039eab31e9c WWNN x2023d039eab31e9c DID x020a08 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2003d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061b01 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2012d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061b05 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2005d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061201 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2014d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061205 *TARGET DISCSRVC ONLINE*
-
-NVME Statistics
-LS: Xmt 0000017242 Cmpl 0000017242 Abort 00000000
-LS XMIT: Err 00000000  CMPL: xb 00000000 Err 00000000
-Total FCP Cmpl 0000000000378362 Issue 00000000003783c7 OutIO 0000000000000065
-        abort 00000409 noxri 00000000 nondlp 0000003a qdepth 00000000 wqerr 00000000 err 00000000
-FCP CMPL: xb 00000409 Err 0000040a
-
-NVME Initiator Enabled
-XRI Dist lpfc1 Total 6144 IO 5894 ELS 250
-NVME LPORT lpfc1 WWPN x100000109bdacc76 WWNN x200000109bdacc76 DID x062800 *ONLINE*
-NVME RPORT       WWPN x2002d039ea951c45 WWNN x2000d039ea951c45 DID x080701 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2004d039ea951c45 WWNN x2000d039ea951c45 DID x081501 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2025d039eab31e9c WWNN x2023d039eab31e9c DID x020913 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2027d039eab31e9c WWNN x2023d039eab31e9c DID x020912 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2006d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061401 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2015d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061405 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2004d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061301 *TARGET DISCSRVC ONLINE*
-NVME RPORT       WWPN x2013d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061305 *TARGET DISCSRVC ONLINE*
-
+NVME RPORT       WWPN x2002d039ea951c45 WWNN x2000d039ea951c45 DID x080701 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2004d039ea951c45 WWNN x2000d039ea951c45 DID x081501 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2025d039eab31e9c WWNN x2023d039eab31e9c DID x020913 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2027d039eab31e9c WWNN x2023d039eab31e9c DID x020912 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2006d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061401 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2015d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061405 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2004d039ea5cfc90 WWNN x2002d039ea5cfc90 DID x061301 TARGET DISCSRVC ONLINE
+NVME RPORT       WWPN x2013d039ea5cfc90 WWNN x2011d039ea5cfc90 DID x061305 TARGET DISCSRVC ONLINE
 NVME Statistics
 LS: Xmt 0000017428 Cmpl 0000017428 Abort 00000000
 LS XMIT: Err 00000000  CMPL: xb 00000000 Err 00000000
-Total FCP Cmpl 00000000003443be Issue 000000000034442a OutIO 000000000000006c
-        abort 00000491 noxri 00000000 nondlp 00000086 qdepth 00000000 wqerr 00000000 err 00000000
+Total FCP Cmpl 00000000003443be Issue 000000000034442a OutIO
+000000000000006c
+        abort 00000491 noxri 00000000 nondlp 00000086 qdepth
+00000000 wqerr 00000000 err 00000000
 FCP CMPL: xb 00000491 Err 00000494
 ----
 =====
@@ -332,8 +311,8 @@ cat /sys/class/fc_host/host*/symbolic_name
 +
 [listing]
 ----
-QLE2772 FW:v9.15.06 DVR:v10.02.09.400-k-debug
-QLE2772 FW:v9.15.06 DVR:v10.02.09.400-k-debug
+QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
+QLE2872 FW:v9.15.17 DVR:v10.02.10.100-k
 ----
 . 請確認 `ql2xnvmeenable` 已設定。這可讓 Marvell 介面卡作為 NVMe / FC 啟動器運作：
 +
@@ -512,7 +491,7 @@ NVMe/TCP 的設置 `ctrl_loss_tmo timeout`自動設定為“關閉”。因此�
 [[step-4-optionally-modify-the-iopolicy-in-the-udev-rules]]
 == 步驟 4：（可選）修改 udev 規則中的 iopolicy
 
-從 SUSE Linux Enterprise Server 16 開始，NVMe-oF 的預設 iopolicy 設定為 `queue-depth`。如果您想將 iopolicy 更改為 `round-robin`，請如下修改 udev rules 檔案：
+從 SUSE Linux Enterprise Server 16.x 開始，NVMe-oF 的預設 iopolicy 設定為 `queue-depth`。如果您想將 iopolicy 變更為 `round-robin`，請依下列方式修改 udev rules 檔案：
 
 .步驟
 . 使用 root 權限在文字編輯器中開啟 udev 規則檔：
@@ -623,17 +602,12 @@ systemctl status nvmf-autoconnect.service
 ====
 [listing]
 ----
-nvmf-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
-  Loaded: loaded (/usr/lib/systemd/system/nvmf-autoconnect.service; enabled; vendor preset: disabled)
-  Active: inactive (dead) since Thu 2024-05-25 14:55:00 IST; 11min ago
-Process: 2108 ExecStartPre=/sbin/modprobe nvme-fabrics (code=exited, status=0/SUCCESS)
-Process: 2114 ExecStart=/usr/sbin/nvme connect-all (code=exited, status=0/SUCCESS)
-Main PID: 2114 (code=exited, status=0/SUCCESS)
+○ nvmf-autoconnect.service - Connect NVMe-oF subsystems automatically during boot
+     Loaded: loaded (/usr/lib/systemd/system/nvmf-autoconnect.service; enabled; preset: enabled)
+     Active: inactive (dead)
+  Condition: start condition unmet at Tue 2026-11-03 03:15:50 EST; 22h ago
 
-systemd[1]: Starting Connect NVMe-oF subsystems automatically during boot...
-nvme[2114]: traddr=nn-0x201700a098fd4ca6:pn-0x201800a098fd4ca6 is already connected
-systemd[1]: nvmf-autoconnect.service: Deactivated successfully.
-systemd[1]: Finished Connect NVMe-oF subsystems automatically during boot.
+Nov 03 03:15:50 R650-14-192 systemd[1]: Connect NVMe-oF subsystems automatically during boot skipped, no trigger condition checks
 ----
 ====
 . 確認 `nvmefc-boot-connections.service`已啟用：
@@ -712,7 +686,6 @@ cat /sys/class/nvme-subsystem/nvme-subsys*/iopolicy
 [listing]
 ----
 queue-depth
-queue-depth
 ----
 
 
@@ -743,17 +716,13 @@ Namespace Usage    Format             FW             Rev
 nvme list-subsys /dev/<controller_ID>
 ----
 +
-
-NOTE: 從 ONTAP 9.16.1 開始，NVMe/FC 和 NVMe/TCP 會在 ASA r2 系統上報告所有最佳化路徑。
-
-+
 [role="tabbed-block"]
 ====
 .NVMe / FC
 --
-以下範例輸出顯示了託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS、ASA 或 ASA r2 系統，並具有 NVMe/FC。
+以下範例輸出顯示託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS、ASA 或具有 NVMe/FC 的 ASA 系統。
 
-.顯示 AFF、FAS 或 ASA 的範例輸出
+.顯示 AFF、FAS 和 ASA（僅限雙主動式-SCSI）範例輸出
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -766,7 +735,7 @@ NOTE: 從 ONTAP 9.16.1 開始，NVMe/FC 和 NVMe/TCP 會在 ASA r2 系統上報�
 +- nvme117 *fc* traddr=nn-0x234ed039ea359e4a:pn-0x2363d039ea359e4a,host_traddr=nn-0x20000090fae0ec89:pn-0x10000090fae0ec89 *live non-optimized*
 ----
 =====
-.顯示 ASA r2 的範例輸出
+.顯示 ASA（雙主動式）範例輸出
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -783,9 +752,9 @@ nvme-subsys96 - NQN=nqn.1992-08.om.netapp:sn.b351b2b6777b11f0b3c2d039ea5cfc91:su
 --
 .NVMe / TCP
 --
-以下範例輸出顯示了託管在雙節點 ONTAP 控制器上的命名空間，適用於具有 NVMe/TCP 的 AFF、FAS、ASA 或 ASA r2 系統。
+以下範例輸出顯示託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS、ASA 或具有 NVMe/TCP 的 ASA 系統。
 
-.顯示 AFF、FAS 或 ASA 的範例輸出
+.顯示 AFF、FAS 和 ASA（僅限雙主動式-SCSI）範例輸出
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -799,7 +768,7 @@ nvme-subsys9 - NQN=nqn.1992-08.com.netapp:sn.9927e165694211f0b4f4d039eab31e9d:su
  +- nvme9 *tcp* traddr=192.168.38.10,trsvcid=4420,host_traddr=192.168.38.20,src_addr=192.168.38.20 *live optimized*
 ----
 =====
-.顯示 ASA r2 的範例輸出
+.顯示 ASA（雙主動式）範例輸出
 [%collapsible]
 =====
 [listing, subs="+quotes"]
@@ -869,7 +838,7 @@ nvme netapp ontapdevices -o json
 [[step-8-create-a-persistent-discovery-controller]]
 == 步驟 8：建立持久發現控制器
 
-您可以為 SUSE Linux Enterprise Server 16 主機建立持久發現控制器（PDC）。PDC 用於自動偵測 NVMe 子系統的新增或刪除操作以及發現日誌頁面資料的變更。
+您可以為 SUSE Linux Enterprise Server 16.x 主機建立持續探索控制器（PDC）。需要 PDC 來自動偵測 NVMe 子系統的新增或移除作業，以及探索記錄頁面資料的變更。
 
 .步驟
 . 確認探索記錄頁面資料可用、並可透過啟動器連接埠和目標 LIF 組合擷取：
@@ -1025,7 +994,7 @@ Transport Service Identifier: 8009
 [[step-9-set-up-secure-in-band-authentication]]
 == 步驟 9：設定安全帶內身份驗證
 
-支援透過 NVMe/TCP 在 SUSE Linux Enterprise Server 16 主機和 ONTAP 控制器之間進行安全的頻內驗證。
+SUSE Linux Enterprise Server 16.x 主機和 ONTAP 控制器之間透過 NVMe/TCP 支援安全的頻內驗證。
 
 每個主機或控制器都必須與一個 `DH-HMAC-CHAP` 設定安全認證的關鍵。DH-HMAC-CHAP 金鑰是 NVMe 主機或控制器的 NQN 與管理員設定的驗證金鑰的組合。為了驗證對等方的身份，NVMe 主機或控制器必須識別與對等方關聯的金鑰。
 
@@ -1261,7 +1230,7 @@ NOTE: 除特別說明需要在ONTAP控制器上執行的步驟外，請在 SUSE 
 .步驟
 . 檢查您是否具有以下內容 `ktls-utils` ，  `openssl` ， 和 `libopenssl`主機上安裝的軟體包：
 +
-.. 驗證 `ktls-utils` ：
+.. 驗證 `ktls-u7tils`：
 +
 [source, cli]
 ----
@@ -1273,7 +1242,7 @@ rpm -qa | grep ktls
 +
 [listing]
 ----
-ktls-utils-0.10+33.g311d943-160000.2.2.x86_64
+ktls-utils-1.4.0+5.gddea5b0-160100.2.1.x86_64
 ----
 .. 驗證 SSL 套件：
 +
@@ -1287,10 +1256,12 @@ rpm -qa | grep ssl
 ====
 [listing]
 ----
-libopenssl3-3.5.0-160000.3.2.x86_64
-openssl-3.5.0-160000.2.2.noarch
-openssl-3-3.5.0-160000.3.2.x86_64
-libopenssl3-x86-64-v3-3.5.0-160000.3.2.x86_64
+ libopenssl3-3.5.0-160100.3.2.x86_64
+libopenssl3-x86-64-v3-3.5.0-160100.3.2.x86_64
+openssl-3.5.0-160100.2.1.noarch
+openssl-3-3.5.0-160100.3.2.x86_64
+libopenssl-3-devel-3.5.0-160100.3.2.x86_64
+libopenssl-devel-3.5.0-160100.2.1.noarch
 ----
 ====
 
@@ -1311,19 +1282,22 @@ cat /etc/tlshd.conf
 loglevel=0
 tls=0
 nl=0
-
 [authenticate]
-#keyrings= <keyring>;<keyring>;<keyring>
-
+keyrings=.nvme
 [authenticate.client]
 #x509.truststore= <pathname>
+#x509.crl= <pathname>
 #x509.certificate= <pathname>
 #x509.private_key= <pathname>
-
+#x509.pq.certificate= <pathname>
+#x509.pq.private_key= <pathname>
 [authenticate.server]
 #x509.truststore= <pathname>
+#x509.crl= <pathname>
 #x509.certificate= <pathname>
 #x509.private_key= <pathname>
+#x509.pq.certificate= <pathname>
+#x509.pq.private_key= <pathname>
 ----
 ====
 . 啟用 `tlshd`以在系統開機時啟動：
@@ -1345,15 +1319,18 @@ systemctl status tlshd
 [listing]
 ----
 tlshd.service - Handshake service for kernel TLS consumers
-   Loaded: loaded (/usr/lib/systemd/system/tlshd.service; enabled; preset: disabled)
-   Active: active (running) since Wed 2024-08-21 15:46:53 IST; 4h 57min ago
-     Docs: man:tlshd(8)
-Main PID: 961 (tlshd)
-   Tasks: 1
-     CPU: 46ms
-   CGroup: /system.slice/tlshd.service
-       └─961 /usr/sbin/tlshd
-Aug 21 15:46:54 RX2530-M4-17-153 tlshd[961]: Built from ktls-utils 0.11-dev on Mar 21 2024 12:00:00
+     Loaded: loaded (/usr/lib/systemd/system/tlshd.service; enabled; preset: disabled)
+     Active: active (running) since Mon 2026-11-02 23:54:19 EST; 1 day 2h ago
+ Invocation: dc287eb1bf564ad385c619108c9fe03a
+       Docs: man:tlshd(8)
+   Main PID: 1306 (tlshd)
+      Tasks: 1
+        CPU: 607ms
+     CGroup: /system.slice/tlshd.service
+             └─1306 /usr/sbin/tlshd
+
+Nov 02 23:54:20 R650-13-117 tlshd[1306]: Built from ktls-utils 1.4.0 on Jun 12 2026 14:45:50
+Nov 02 23:54:20 R650-13-117 tlshd[1306]: Kernel capabilities: session_tags=supported remote_peerids=supported
 ----
 ====
 . 使用產生 TLS PSK `nvme gen-tls-key` ：
@@ -1473,7 +1450,7 @@ nvme-subsys0 - NQN=nqn.1992-08.com.netapp:sn.9927e165694211f0b4f4d039eab31e9d:su
 ----
 
 
-. 新增目標，並驗證 TLS 連線至指定的 ONTAP 子系統：
+. 驗證與指定 ONTAP 子系統的 TLS 連線：
 +
 [source, cli]
 ----

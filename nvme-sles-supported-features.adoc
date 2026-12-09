@@ -23,9 +23,9 @@ summary: 了解 SUSE Linux Enterprise Server 對ONTAP 的支援與功能
 | 特徵 | SUSE Linux Enterprise Server 主機版本 | ONTAP 版本 
 
 
-| NVMe/FC 和 NVMe/TCP 報告 ASA r2 系統上的所有最佳化的路徑  a| 
+| NVMe/FC 和 NVMe/TCP 報告所有帶有 SVM 雙主動式 san-multipathing 標誌的最佳化的路徑  a| 
 16
-| 9.16.1 或更高版本 
+| 9.19.1 或更新版本 
 
 
 | NVMe/TCP 支援傳輸層安全協定 (TLS) 1.3 加密。  a| 
@@ -33,7 +33,7 @@ summary: 了解 SUSE Linux Enterprise Server 對ONTAP 的支援與功能
 | 9.16.1 或更高版本 
 
 
-| RHEL 主機與ONTAP控制器之間透過 NVMe/TCP 支援安全的帶內驗證。  a| 
+| SUSE Linux Enterprise Server 主機和 ONTAP 控制器之間支援透過 NVMe/TCP 進行安全的頻內驗證  a| 
 15 SP4 或更高版本
 | 9.12.1 或更高版本 
 
@@ -94,4 +94,5 @@ NOTE: 有關受支援配置的詳細信息，請參閱link:https://mysupport.net
 .相關資訊
 * link:https://docs.netapp.com/us-en/asa-r2/index.html["了解 ASA r2 系統"^]
 * link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["了解如何管理 NVMe 協議"^]
+* link:https://docs.netapp.com/us-en/ontap/san-admin/multipath-automatic-lif-failover-support.html#san-supported-multipath-configurations["ONTAP 支援 SAN 多路徑和自動 LIF 故障轉移"^]
 
