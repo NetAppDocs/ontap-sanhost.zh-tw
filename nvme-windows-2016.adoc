@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: nvme-windows-2016.html 
 keywords: nvme, windows, enterprise 
-summary: 您可以在執行 Windows Server 2016 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。 
+summary: '您可以在執行 Windows Server 2016 的主機上設定 Fibre Channel 上的 NVMe (NVMe/FC)，以便與 ONTAP 命名空間搭配使用。' 
 ---
 = 使用適用於 ONTAP 的 NVMe / FC 來設定 Windows Server 2016
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: 您可以在執行 Windows Server 2016 的主機上設定 NVMe over Fib
 
 
 [role="lead"]
-您可以在執行 Windows Server 2016 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。
+您可以在執行 Windows Server 2016 的主機上設定 Fibre Channel 上的 NVMe (NVMe/FC)，以便與 ONTAP 命名空間搭配使用。
 
 .關於這項工作
 您可以在 Windows 2016 的 NVMe / FC 主機組態中使用下列支援。在開始設定程序之前，您也應該先檢閱已知的限制。
@@ -97,7 +97,7 @@ MPIO會感知NVMe裝置、這些裝置可在磁碟管理下看到。
 ** PDORemovedPeriod:* 130*
 
 
-. 選擇MPIO Policy * Round Robin with Subscal*。
+. 選擇 MPIO 原則 *最小佇列深度*。
 . 變更登錄值：
 +
 [listing]

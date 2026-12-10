@@ -23,9 +23,9 @@ summary: 了解ONTAP對 RHEL 主機的支援和功能
 | 特徵 | RHEL 主機版本 | ONTAP 版本 
 
 
-| NVMe/FC 和 NVMe/TCP 報告 ASA r2 系統上的所有最佳化的路徑  a| 
+| NVMe/FC 和 NVMe/TCP 報告所有帶有 SVM 雙主動式 san-multipathing 標誌的最佳化的路徑  a| 
 9.0 或更高版本
-| 9.16.1 或更高版本 
+| 9.19.1 或更新版本 
 
 
 | RHEL 主機與ONTAP控制器之間透過 NVMe/TCP 支援安全的帶內驗證。  a| 
@@ -100,4 +100,4 @@ NOTE: 有關受支援配置的詳細信息，請參閱link:https://mysupport.net
 | 8系列 | link:nvme-rhel-8x.html["為 RHEL 8.x 設定 NVMe"] 
 |===
 .相關資訊
-link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["了解如何管理 NVMe 協議"^]
+link:https://docs.netapp.com/us-en/ontap/san-admin/start-nvme-fc-service-svm-task.html["了解如何管理 NVMe 協議"^] link:https://docs.netapp.com/us-en/ontap/san-admin/multipath-automatic-lif-failover-support.html#san-supported-multipath-configurations["ONTAP 支援 SAN 多路徑和自動 LIF 故障轉移"^]

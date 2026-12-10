@@ -2,4 +2,4 @@
 :allow-uri-read: 
 
 
-Red Hat Enterpirse Linux (RHEL) 主機支援具有非對稱命名空間存取 (ANA) 的 NVMe over Fibre Channel (NVMe/FC) 和 NVMe over TCP (NVMe/TCP) 協定。  ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取 (ALUA) 等效的多路徑功能。
+Red Hat Enterprise Linux（RHEL）主機支援基於 Fibre Channel 的 NVMe（NVMe/FC）和基於 TCP 的 NVMe（NVMe/TCP）協定，並具備非對稱命名空間存取（ANA）。ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取（ALUA）等效的多路徑功能。

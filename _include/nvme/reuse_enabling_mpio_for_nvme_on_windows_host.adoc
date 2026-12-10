@@ -22,7 +22,7 @@ MPIO會感知NVMe裝置、這些裝置可在磁碟管理下看到。
 ** PDORemovedPeriod:* 130*
 
 
-. 選擇MPIO Policy * Round Robin with Subscal*。
+. 選擇 MPIO 原則 *最小佇列深度*。
 . 變更登錄值：
 +
 [listing]

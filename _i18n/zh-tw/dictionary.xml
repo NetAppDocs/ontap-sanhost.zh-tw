@@ -260,7 +260,6 @@
   <block id="e12372d6121f335ab4e6eea4bc8f1e6f" category="list-text">重試計數：* 6 *</block>
   <block id="54120b80a0abdcd4af10bf272d08459d" category="list-text">重試時間間隔：* 1*</block>
   <block id="85becc53ef98b63dce1fc3e1b356bd02" category="list-text">PDORemovedPeriod:* 130*</block>
-  <block id="a0ae59a68ecc7cb46a13fb68c3b08410" category="list-text">選擇MPIO Policy * Round Robin with Subscal*。</block>
   <block id="2dca3dab4f027df43c5e5409a002b806" category="list-text">變更登錄值：</block>
   <block id="a335fa6e5bef06439b229f8adabc7dfe" category="section-title">列出從特定SVM/中對應至主機的所有LUN、列出對應至主機之特定LUN的所有屬性</block>
   <block id="53cded606153345462c89bc6a568b1dc" category="summary">提供ONTAP Veritas Infoscale 7系列版本的VMware SAN主機組態設定指引</block>
@@ -1130,26 +1129,20 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="70cefc9a608dc188dd16deb1397a1529" category="cell">指定 MPIO 支援，且您的伺服器為 Windows Server 2016 ， 2012 R2 ， 2012 ， 2008 R2 或 2008 ，但偵測到 Data ONTAP DSM 除外</block>
   <block id="28c4a2aff9dab89964d88a9594119baa" category="cell">當您的伺服器是 Windows Server 2016 ， 2012 R2 ， 2012 ， 2008 R2 或 2008 時</block>
   <block id="e240b4a9acf4df1925780394d9f14be9" category="doc">使用適用於 ONTAP 的 NVMe / FC 來設定 Windows Server 2025</block>
-  <block id="1332a2397f4fcbb21e78a6e3c713af4b" category="paragraph">您可以在執行 Windows Server 2025 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。</block>
   <block id="936aa4aa59385428bc622db0d7601422" category="paragraph">您可以在 Windows 2025 的 NVMe / FC 主機組態中使用下列支援。在開始設定程序之前，您也應該先檢閱已知的限制。</block>
   <block id="1e6b2c27b558cd0699ca10f52adf7cee" category="paragraph">從 ONTAP 9.10.1 開始， Windows Server 2025 支援 NVMe / FC 。</block>
   <block id="62dc47abb3bb749d8074640021c80245" category="admonition">Broadcom 隨附 Windows NVMe / FC 的外部驅動程式，這是轉譯式 SCSI 變速度 NVMe 驅動程式，而非真正的 NVMe / FC 驅動程式。轉譯的負荷不一定會影響效能，但會抵消 NVMe / FC 的效能優勢。因此，在 Windows 伺服器上， NVMe / FC 和 FCP 的效能是相同的，不像其他作業系統，例如 Linux ，那就是 NVMe / FC 的效能遠比 FCP 的效能好。</block>
   <block id="9d955c40c223a3d99336abaa0005165e" category="section-title">設定 Broadcom FC 介面卡</block>
   <block id="2fe841686078dd687f3a792667f8b956" category="section-title">為 NVMe 裝置啟用 MPIO</block>
   <block id="72da748d73a42a301641d8386d5ccd84" category="section-title">驗證 NVMe / FC 組態</block>
-  <block id="e37b1cc77523d8fdebbd8a906862a304" category="summary">您可以在執行 Windows Server 2012 R2 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。</block>
   <block id="2a4f572bfb226597f119fc014a2027e6" category="doc">使用適用於 ONTAP 的 NVMe / FC 設定 Windows Server 2012 R2</block>
   <block id="38e75942057e2acd088cefeb91d3a25a" category="paragraph">您可以在 Windows 2012 R2 的 NVMe / FC 主機組態中使用下列支援。在開始設定程序之前，您也應該先檢閱已知的限制。</block>
   <block id="384913c95b694411ecc97e52c4fd81b1" category="paragraph">從 ONTAP 9.7 開始， Windows Server 2012 R2 支援 NVMe / FC 。</block>
-  <block id="0a75cdec971ef2b5a936bbfb76129003" category="summary">您可以在執行 Windows Server 2016 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。</block>
   <block id="2c3cd86c61fa3a40802b9cbd9aa1b264" category="doc">使用適用於 ONTAP 的 NVMe / FC 來設定 Windows Server 2016</block>
   <block id="918da7d62848f1cca68a95a4cb9f048c" category="paragraph">您可以在 Windows 2016 的 NVMe / FC 主機組態中使用下列支援。在開始設定程序之前，您也應該先檢閱已知的限制。</block>
   <block id="a6c8aa67eaefff3cc4467e31bae8b830" category="paragraph">從 ONTAP 9.7 開始， Windows Server 2016 支援 NVMe / FC 。</block>
-  <block id="70a766ab0540f0ab26e0e875bd8d36f6" category="summary">您可以在執行 Windows Server 2019 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。</block>
-  <block id="f679945e06867d32db47f57ecd2d5d4b" category="paragraph">您可以在執行 Windows Server 2019 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。</block>
   <block id="b7f4c93fc041774be908c564dd8dfa10" category="paragraph">您可以在 Windows 2019 的 NVMe / FC 主機組態中使用下列支援。在開始設定程序之前，您也應該先檢閱已知的限制。</block>
   <block id="99d2934d97078624f5f6051de1b097cf" category="paragraph">從 ONTAP 9.7 開始， Windows Server 2019 支援 NVMe / FC 。</block>
-  <block id="19a23d4f4a4ea3d0f3bb4d9585dd09f4" category="summary">您可以在執行 Windows Server 2022 的主機上設定 NVMe over Fibre Channel （ NVMe / FC ），以便與 ONTAP LUN 一起運作。</block>
   <block id="15959231e0ffc0cb978f1a4a3578f42b" category="doc">使用適用於 ONTAP 的 NVMe / FC 來設定 Windows Server 2022</block>
   <block id="a94e07a9fc4da4898bb19865e9811596" category="paragraph">您可以將下列支援搭配適用於 Windows 2022 的 NVMe / FC 主機組態使用。在開始設定程序之前，您也應該先檢閱已知的限制。</block>
   <block id="446a12d919c8ace091d69571c8964509" category="paragraph">從 ONTAP 9.7 開始， Windows Server 2022 支援 NVMe / FC 。</block>
@@ -1783,7 +1776,6 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="55b681d5bd903c1879888f64f2c2071a" category="paragraph">NVMe/TCP 協定不支援自動連線操作。相反，您可以透過執行 NVMe/TCP 來發現 NVMe/TCP 子系統和命名空間<block ref="b640a0ce465fa2a4150c36b305c1c11b" prefix=" " category="inline-code"></block>或者<block ref="d2cdac60ef2245cec13c7ecfb5c3b376" prefix=" " category="inline-code"></block>手動操作。</block>
   <block id="0e16c4ea2d6c980325dad5dad20b303f" category="list-text">檢查啟動器連接埠是否可以跨支援的 NVMe/TCP LIF 取得發現日誌頁面資料：</block>
   <block id="c66e8f141f367b0a5a1d201cc49ccc72" category="paragraph">ONTAP在識別控制器資料中報告最大資料傳輸大小 (MDTS) 為 8。這意味著最大 I/O 請求大小可達 1MB。若要向 Broadcom NVMe/FC 主機發出 1MB 大小的 I/O 要求，您應該會增加<block ref="0de495b1d3c13e53ae08556231d825b9" prefix=" " category="inline-code"></block>的價值<block ref="63a7cb7a86eb0c84641936943496afaf" prefix=" " category="inline-code"></block>參數從預設值 64 更改為 256。</block>
-  <block id="cfa5b6e557299c1ae7c635f08785f365" category="paragraph">Red Hat Enterpirse Linux (RHEL) 主機支援具有非對稱命名空間存取 (ANA) 的 NVMe over Fibre Channel (NVMe/FC) 和 NVMe over TCP (NVMe/TCP) 協定。  ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取 (ALUA) 等效的多路徑功能。</block>
   <block id="e8584093909cb01d1e4390beaad82a5f" category="paragraph">這<block ref="0578ea8f8272d56d0053a8f2cddaf7f4" prefix=" " category="inline-code"></block>和<block ref="fbbb90e94554669f250473b3b15ddd4e" prefix=" " category="inline-code"></block>NVMe/FC 中包含的啟動服務<block ref="e1667929105bf030b9f367fc21f8d216" prefix=" " category="inline-code"></block>系統啟動時，軟體包會自動啟用。</block>
   <block id="b0e0bd8207ba62457f58c3e06f3f7bec" category="section-title">ONTAP支援和功能</block>
   <block id="3b2a75ebc087c7f3c4fa9ac0e2a92ebe" category="cell">ONTAP 版本</block>
@@ -1826,7 +1818,6 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="a280834ebf64082d80348b8606fd1022" category="paragraph">Windows 主機公用程式是一套軟體程式及其文檔，可讓您將主機連接到NetApp SAN 上的虛擬磁碟 (LUN)。  NetApp建議下載並安裝最新的 Windows 主機實用程序，以支援ONTAP LUN 管理並協助技術支援人員收集設定資料。</block>
   <block id="0dbfca139f278e370070260ca86e7bea" category="paragraph">有關 Windows 主機實用程式配置和安裝信息，請參閱<block ref="0030a0ca2c8a5e3c1ffa16a150ed65f9" category="inline-link-macro-rx"></block>請查閱文件並選擇適合您 Windows Host Utilities 版本的安裝步驟。</block>
   <block id="a3a87f35eaec11e7cfdeaa926efcea3e" category="doc">配置 Windows Server 2025 以支援 FCP 和 iSCSI 以及ONTAP存儲</block>
-  <block id="be19d16101f490dcf123445eaace114d" category="paragraph">Windows 主機公用程式是一套軟體程式及其文檔，可讓您將 Windows 主機連接到NetApp SAN 上的虛擬磁碟 (LUN)。在 Windows Server 2025 主機上安裝 Windows 主機公用程式後，您可以使用主機公用程式來協助您管理ONTAP LUN 的 FCP 和 iSCSI 協定操作。。</block>
   <block id="198324955fafd67306806495fdc17bc3" category="section-title">步驟二：安裝Windows熱修復程序</block>
   <block id="6ddbd1366aa70807a114ac035548f288" category="summary">在 Windows Server 2012 R2 主機上安裝 Windows Host Utilities，以協助您管理ONTAP LUN 的 FCP 和 iSCSI 協定操作。</block>
   <block id="0fa7328b9e38e8818cb96154139fd901" category="doc">配置 Windows Server 2012 R2 以支援 FCP 和 iSCSI 以及ONTAP存儲</block>
@@ -1841,7 +1832,6 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="67205e91e6dec7087076a981693046ea" category="summary">在 Windows Server 2022 主機上安裝 Windows Host Utilities，以協助您管理ONTAP LUN 的 FCP 和 iSCSI 協定作業。</block>
   <block id="c837c9f198826f442b66f894573d645a" category="doc">配置 Windows Server 2022 以支援 FCP 和 iSCSI 以及ONTAP存儲</block>
   <block id="5ace3cca365ccbdb8f0e3d9f7ad3cbc4" category="paragraph">Windows 主機公用程式可讓您將 Windows 主機連接到NetApp SAN 上的虛擬磁碟 (LUN)。在 Windows Server 2022 主機上安裝 Windows 主機實用程序，以協助您管理ONTAP LUN 的 FCP 和 iSCSI 協定作業。</block>
-  <block id="389fe84231bcd8fc6a6af990aeeab91b" category="summary">適用於 Windows Server 2025 和ONTAP的 NVMe/FC 主機配置。</block>
   <block id="97bff5b54b533dc2b2bd6dbc939719f5" category="summary">在 CentOS 8.x 主機上安裝 Linux 主機實用程序，以管理與ONTAP LUN 的 FCP 和 iSCSI 協定操作。</block>
   <block id="f41f106fe6317bf1fffbc4d33580f3d8" category="doc">配置 CentOS 8.x 以支援 FCP 和 iSCSI 以用於ONTAP存儲</block>
   <block id="cf833d77734e30b1539d8f93f0b110b0" category="paragraph">Linux Host Utilities 軟體為連接到ONTAP儲存的 Linux 主機提供管理和診斷工具。在 CentOS 8.x 主機上安裝 Linux 主機公用程式後，您可以使用主機公用程式來協助您管理ONTAP LUN 的 FCP 和 iSCSI 協定操作。</block>
@@ -2372,11 +2362,6 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="729803330c2c3ddc5602fa6a32ed6680" category="paragraph">以下範例輸出顯示了託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS 和 ASA 系統以及具有 NVMe/FC 的 ASA r2 系統。</block>
   <block id="457f54f6cefd10b25a3bedd3ee0e4fa3" category="example-title">顯示 AFF、FAS 和 ASA 範例輸出</block>
   <block id="4cbc3c8523dd8f70db284b7defb44454" category="paragraph">以下範例輸出顯示了託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS 和 ASA 系統以及具有 NVMe/TCP 的 ASA r2 系統。</block>
-  <block id="152a219de178a3ca66329209f7ce7693" category="list-title">RHEL 9.x 版本中 iopolicy 的變更</block>
-  <block id="d50e8e44ca2747cb58745bf834bda611" category="list-text">從 RHEL 9.7 開始，預設的 iopolicy 是 queue-depth。</block>
-  <block id="46a4bf76409792ef5635ae3fa7be3eca" category="list-text">在 RHEL 9.6 中，round-robin 是預設的 iopolicy，但 queue-depth 可作為可設定的選項。</block>
-  <block id="b57931aaf40ed5847b49ce94e37ba2f9" category="list-text">在 RHEL 9.6 之前，round-robin 是唯一支援的 NVMe-oF iopolicy。</block>
-  <block id="199f707ebb9eba2ff990f4e6b8a03a49" category="paragraph">如果您使用的是 RHEL 9.6 並且想要將 iopolicy 變更為 <block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>，請依照下列方式修改 udev 規則檔案：</block>
   <block id="88694bea2b4bb7ab31183cf89c0abc9a" category="open-title">Oracle Linux 主機</block>
   <block id="d62485a7a064d77caa624ec7d9c16f56" category="paragraph">為確保為您的主機正確配置多路徑，請驗證是否已定義 <block ref="dd5ff67ba72768d33f75e645aa2b8e56" prefix=" " category="inline-code"></block>，並已為您的 ONTAP LUN 設定 NetApp 建議設定。</block>
   <block id="8f398c60279f151c939d64302e2a552a" category="paragraph">*ASA 組態*</block>
@@ -2424,7 +2409,6 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="ea569ff3bb61f79534f9c5695e9f2ba5" category="list-text">首次設定多重路徑時，您可能需要啟用並啟動多重路徑服務以載入建議設定：</block>
   <block id="56571ab49f1dbbf252bb35616e87d98c" category="paragraph">如果您的主機連接到其他供應商的 LUN，並且任何多重路徑參數設定被覆蓋，則需要透過修改現有設定段或在<block ref="75e4fe3614f22a29e01e641985631179" prefix=" " category="inline-code"></block>檔案中新增專門針對 ONTAP LUN 的新設定段來修正這些設定。您需要在檔案中向下捲動以審查適用於您主機的變更。如果不修正這些參數，ONTAP LUN 可能無法如預期運作。</block>
   <block id="59b5348a7567441239c202a92900a372" category="paragraph">如果您的主機連接到其他供應商的 LUN，並且任何多重路徑參數設定被覆蓋，則需要透過修改現有設定段或在<block ref="9ac80d53ede05256c28cf9e043eb423c" prefix=" " category="inline-code"></block>檔案中新增專門針對 ONTAP LUN 的新設定段來修正這些設定。您需要在檔案中向下捲動以審查適用於您主機的變更。如果不修正這些參數，ONTAP LUN 可能無法如預期運作。</block>
-  <block id="ff77ba7bf94da41f58968cd6238bef1b" category="admonition">建議的 MPIO 原則是含子集的循環配置資源。</block>
   <block id="93499fb92b162d002d9b600c8e5d0fc9" category="example-title">顯示 CLI 範例</block>
   <block id="ba15363da34b1cb74efc52c7595d9fcc" category="example-title">顯示使用者介面範例</block>
   <block id="9a10cb01a5cb2622f636682b5ef50282" category="summary">在 Ubuntu 26.04 主機上安裝 Linux Host Utilities，以管理 ONTAP LUN 的 FCP 和 iSCSI 協定操作。</block>
@@ -2553,4 +2537,29 @@ FC 驅動程式繫結已從變更<block ref="b9ca0a083600812be33f42f91f00492c" p
   <block id="a315ccd727ffbde312726035e4853e66" category="paragraph">SUSE Linux Enterprise Server 16.x 主機和 ONTAP 控制器之間透過 NVMe/TCP 支援安全的頻內驗證。</block>
   <block id="53b30fb2a53347506bcf15df58e19509" category="list-text">驗證<block ref="0abba4c229dffedc73be0d420eaa0f83" prefix=" " category="inline-code"></block>：</block>
   <block id="c2a9eb2dd2516a26672215ea93acb379" category="list-text">驗證與指定 ONTAP 子系統的 TLS 連線：</block>
+  <block id="1d090f0f7c0546025df18295c65d58fa" category="paragraph">Red Hat Enterprise Linux（RHEL）主機支援基於 Fibre Channel 的 NVMe（NVMe/FC）和基於 TCP 的 NVMe（NVMe/TCP）協定，並具備非對稱命名空間存取（ANA）。ANA 提供與 iSCSI 和 FCP 環境中的非對稱邏輯單元存取（ALUA）等效的多路徑功能。</block>
+  <block id="9cae67a7cd42c852bb849799aa22f930" category="list-text">選擇 MPIO 原則 *最小佇列深度*。</block>
+  <block id="48f410af916215d2a2be0bd124a643e8" category="admonition">建議的 MPIO 原則是最小佇列深度。</block>
+  <block id="08d76a09b5d6a283d141ae9065966397" category="paragraph">Windows Host Utilities 是一套包含文件的軟體程式，可讓您將 Windows 主機連接至 NetApp SAN 上的虛擬磁碟（LUN）。在 Windows Server 2025 主機上安裝 Windows Host Utilities 後，您可以使用 Host Utilities 來協助您管理與 ONTAP LUN 的 FCP 和 iSCSI 協定作業。</block>
+  <block id="091aed91692a04ce6ad0541839b02947" category="list-title">RHEL 9.x 版本中 iopolicy 的變更：</block>
+  <block id="0707cd8ba3d3eaf819e8cb5934d1406b" category="list-text">從 RHEL 9.7 開始，預設的 iopolicy 為<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。</block>
+  <block id="6dd1215fca272f169697bf6c34408569" category="list-text">在 RHEL 9.6 中，<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block> 是預設的 iopolicy，但 <block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block> 可作為可設定的選項。</block>
+  <block id="881bb0b6f19cdea881df751a0438eda9" category="list-text">對於 RHEL 9.5 及更早版本，<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block> 是唯一支援的 NVMe-oF iopolicy。</block>
+  <block id="787d38a4828e7d81406b81de37454b5d" category="list-text">找到設定 NetApp ONTAP 控制器 iopolicy 的行：</block>
+  <block id="83f639872ecd3f6ff088a3c5a0c37b60" category="listing-title">RHEL 9.7 及更新版本</block>
+  <block id="a9f38f5835506e466e6cbf39f39962fc" category="listing-title">RHEL 9.6 及更早版本</block>
+  <block id="f2fdbd48c8100825751c97772887c09d" category="admonition">RHEL 9.7 及更新版本的預設 iopolicy 為<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>。RHEL 9.6 及更早版本的預設 iopolicy 為<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>。</block>
+  <block id="85d0035119448ae71f110026a0f71dc6" category="list-text">修改規則：</block>
+  <block id="6b355a1164829357de6bbac5d9fcabf5" category="paragraph">將<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>變更為<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>：</block>
+  <block id="e56f72be69020404183f694aed8e176b" category="open-title">RHEL 9.6</block>
+  <block id="a9fad8f7f132c825d2aa4c9285fb6f84" category="paragraph">將<block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>變更為<block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>：</block>
+  <block id="8a76661c9500958b8ad0818090de4740" category="paragraph">以下範例輸出顯示託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS 和 ASA 系統以及具有 NVMe/FC 的 ASA 系統。</block>
+  <block id="ff1e473600a5b3cd852432e72ade1b11" category="paragraph">以下範例輸出顯示託管在雙節點 ONTAP 控制器上的命名空間，適用於 AFF、FAS 和 ASA 系統，以及具有 NVMe/TCP 的 ASA 系統。</block>
+  <block id="e67f166a4c6ab64575beafed2d1018da" category="paragraph"><block ref="1d871fa88754498eb3c93e5a73370e81" category="inline-link-macro-rx"></block> <block ref="98cde0f298ea633cfeb88af14a1c9aa9" category="inline-link-macro-rx"></block></block>
+  <block id="ba9e0cfa3efc382ccd2e0d5bebbc77f9" category="summary">您可以在執行 Windows Server 2012 R2 的主機上設定 Fibre Channel 上的 NVMe (NVMe/FC)，以便與 ONTAP 命名空間搭配使用。</block>
+  <block id="a64cf4aa4ebe390d3c49afcdb4071013" category="summary">您可以在執行 Windows Server 2016 的主機上設定 Fibre Channel 上的 NVMe (NVMe/FC)，以便與 ONTAP 命名空間搭配使用。</block>
+  <block id="24d704f8a7bd21d9ff21d8245c916072" category="summary">您可以在執行 Windows Server 2019 的主機上設定 Fibre Channel 上的 NVMe (NVMe/FC)，以便與 ONTAP 命名空間搭配使用。</block>
+  <block id="95647bc5c51bb9d54e8e2a3ed973cae0" category="summary">您可以在執行 Windows Server 2022 的主機上設定 Fibre Channel 上的 NVMe (NVMe/FC)，以便與 ONTAP 命名空間搭配使用。</block>
+  <block id="e2394397c76bfb1826c11c873154b1a9" category="summary">適用於 Windows Server 2025 與 ONTAP 命名空間的 NVMe/FC 主機組態。</block>
+  <block id="1df3e24f3b842b072224fecdb054876d" category="paragraph">您可以在執行 Windows Server 2025 的主機上設定 Fibre Channel 上的 NVMe (NVMe/FC)，以便與 ONTAP 命名空間搭配使用。</block>
 </blocks>
