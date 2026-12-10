@@ -29,7 +29,7 @@ sidebar:
           url: "/hu-aix-70.html"
         - title: 安裝 AIX Host Utilities 6.1
           url: "/hu_aix_61.html"
-      - title: 了解 SAN Tollkit
+      - title: 了解 SAN 工具包
         url: "/hu-aix-san-toolkit.html"
       - title: AIX Host Utilities 指令參考
         url: "/hu-aix-command-reference.html"
